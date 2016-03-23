@@ -1,45 +1,31 @@
-(Partially copied from [http://source.android.com/source/downloading.html](http://source.android.com/source/downloading.html))
 
 You want to help us developing Mirakel? Great! We changed our development process a bit to improve our code quality and to support the old android versions furthermore.
 
-## Short story
+## Clone our repo
 
-Now we have lot of repos. That has the advantage that we can integrate our own libraries much better, but there are some changes in the development process.
+We use gerrit to review patches.
 
-To maintain all these repos we use the great tool [repo](https://code.google.com/p/git-repo/) developed by Google to manage the Android source code.
+0. Install the [android sdk](https://developer.android.com/sdk/index.html)
 
-## Clone our repos
+1. Create an account on our [gerrit instance](https://gerrit.azapps.de/r/), add your [public key](https://gerrit.azapps.de/r/#/settings/ssh-keys)
 
-
-1. Make sure you have a bin/ directory in your home directory and that it is included in your path:
-```sh
-$ mkdir ~/bin
-$ PATH=~/bin:$PATH
-```
-2. Download the Repo tool and ensure that it is executable:
-```sh
-$ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
-$ chmod a+x ~/bin/repo
-```
-3. Initialize a Repo client
-Please add the following lines to your `~/.ssh/config`:
+2. Add the following lines to your `~/.ssh/config`:
 ```sh
 Host gerrit.azapps.de
 	IdentityFile ~/.ssh/[YOUR KEY-FILE]
 	User [YOUR GERRIT-USERNAME]
 ```
+3. Clone the source code and add the commit hook for gerrit.
+```sh
+$ git clone https://YOUR-GERRIT-USERNAME@gerrit.azapps.de/r/MirakelX/mirakel-android && scp -p -P 29418 YOUR-GERRIT-USERNAME@gerrit.azapps.de:hooks/commit-msg mirakel-android/.git/hooks/
+```
 
-Please create an account on our [gerrit instance](https://gerrit.azapps.de/r/), add your [public key](https://gerrit.azapps.de/r/#/settings/ssh-keys) and init repo with the following command:
-```sh
-$ mkdir mirakel-android
-$ cd mirakel-android
-$ repo init -u ssh://[username]@gerrit.azapps.de:29418/mirakel-android
-```
-Replace [username] by your user name.
-4. Downloading the source
-```sh
-$ repo sync
-```
+4. Add some configurations:
+* copy `mirakel-android/local.properties.dist` to `mirakel-android/local.properties` and change the path to the sdk directory in this configuration file
+* copy `mirakel-android/new_ui/local.properties.dist` to `mirakel-android/new_ui/local.properties`
+* copy your [debug keystore](https://developer.android.com/tools/publishing/app-signing.html#debug-mode)to `mirakel-android/new_ui/debug.keystore` and `mirakel-android/dashclock/debug.keystore`
+
+5. Install 
 
 That's it. You should now have a fully working Mirakel-environment and you can start developing!
 
@@ -57,52 +43,15 @@ Do not use Eclipse. We do not support Eclipse anymore
 
 ## Using Gradle
 
-The simplest way to build Mirakel using Gradle(Version 2.4 is recommend) is:
+The simplest way to build Mirakel using Gradle is:
 ```sh
-$ gradle build
+$ ./gradlew build
 ```
 Of course there are some more tasks you can do:
 ```sh
-$ gradle tasks
+$ ./gradlew tasks
 ```
 Now you should see all the possible tasks. Just select one and build it with `gradle [taskname]`
-
-
-##  Using repo/git
-
-If you fix stuff or want to implement features please use own topic branches. That help us to organize the source code better and maintain the changes better.
-
-```sh
-$ repo start BRANCH_NAME
-```
-
-Or if you want only to edit stuff in one library:
-
-```sh
-$ repo start BRANCH_NAME PROJECT
-```
-
-### Staging files
-
-Yeah, just the old, plain `git add` command ;)
-
-### Committing
-
-`git commit`
-
-### Uploading changes
-
-Here comes the difference. First you need register an account on our gerrit page: [https://gerrit.azapps.de/r/](https://gerrit.azapps.de/r/) (that's fast, just ten seconds and you do not need enter a password).
-
-Add your public key on the gerrit page and then you can just execute
-
-```sh
-repo sync # Update your repo
-repo upload # Upload your changes
-```
-If repo asks you to install a git-hook, do this and ammend all commits.
-
-That's all! More information you can find [here](http://source.android.com/source/developing.html) or just ask us!
 
 **Happy hacking!**
 
@@ -166,7 +115,5 @@ Suggestions for more/better tools are welcome!
 
 * [*Android Studio*](https://developer.android.com/sdk/installing/studio.html) We use Android Studio, because it will be the future of android developing.
 * [*Gradle*](http://www.gradle.org/) For building Mirakel
-* [*Repo*](https://code.google.com/p/git-repo/) For managing our git repositories
 * [*Gerrit*](https://code.google.com/p/gerrit/) For Code review. Our gerrit instance you can find here: [https://gerrit.azapps.de/r/](https://gerrit.azapps.de/r/)
-* [*Sonar*](http://www.sonarqube.org/) For Metrics and code quality measurement
 * [*Github*](https://github.com/MirakelX/mirakel-android/) For publishing the source code and Issue tracker
