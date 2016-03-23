@@ -102,11 +102,11 @@ Third party stuff:
 * [*org.dmfs.provider.tasks*](https://github.com/dmfs/task-provider) The tasks provider used for the CalDAV sync
 
 * *de.azapps.tools*
-* * *FileUtils* Stuff for working with files
-* * *Log* A wrapper for the Android Log class. Supports writing Logs to files. Use this class when you want to log something.
+  * *FileUtils* Stuff for working with files
+  * *Log* A wrapper for the Android Log class. Supports writing Logs to files. Use this class when you want to log something.
 * *de.azapps.mirakel.helper*
-* * *error* Classes for improved error handling
-* * *\*.java* specialized helper classes for different purposes
+  * *error* Classes for improved error handling
+  * *\*.java* specialized helper classes for different purposes
 
 ### Tools
 Tools we use for developing:
