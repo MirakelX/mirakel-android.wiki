@@ -21,11 +21,10 @@ $ git clone https://YOUR-GERRIT-USERNAME@gerrit.azapps.de/r/MirakelX/mirakel-and
 ```
 
 4. Add some configurations:
-* copy `mirakel-android/local.properties.dist` to `mirakel-android/local.properties` and change the path to the sdk directory in this configuration file
-* copy `mirakel-android/new_ui/local.properties.dist` to `mirakel-android/new_ui/local.properties`
-* copy your [debug keystore](https://developer.android.com/tools/publishing/app-signing.html#debug-mode)to `mirakel-android/new_ui/debug.keystore` and `mirakel-android/dashclock/debug.keystore`
+  * copy `mirakel-android/local.properties.dist` to `mirakel-android/local.properties` and change the path to the sdk directory in this configuration file
+  * copy `mirakel-android/new_ui/local.properties.dist` to `mirakel-android/new_ui/local.properties`
+  * copy your [debug keystore](https://developer.android.com/tools/publishing/app-signing.html#debug-mode)to `mirakel-android/new_ui/debug.keystore` and `mirakel-android/dashclock/debug.keystore`
 
-5. Install 
 
 That's it. You should now have a fully working Mirakel-environment and you can start developing!
 
