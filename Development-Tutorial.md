@@ -10,15 +10,15 @@ We use gerrit to review patches.
 1. Create an account on our [gerrit instance](https://gerrit.azapps.de/r/), add your [public key](https://gerrit.azapps.de/r/#/settings/ssh-keys)
 
 2. Add the following lines to your `~/.ssh/config`:
-```sh
+  ```sh
 Host gerrit.azapps.de
-	IdentityFile ~/.ssh/[YOUR KEY-FILE]
+  	IdentityFile ~/.ssh/[YOUR KEY-FILE]
 	User [YOUR GERRIT-USERNAME]
-```
+  ```
 3. Clone the source code and add the commit hook for gerrit.
-```sh
+  ```sh
 $ git clone https://YOUR-GERRIT-USERNAME@gerrit.azapps.de/r/MirakelX/mirakel-android && scp -p -P 29418 YOUR-GERRIT-USERNAME@gerrit.azapps.de:hooks/commit-msg mirakel-android/.git/hooks/
-```
+  ```
 
 4. Add some configurations:
   * copy `mirakel-android/local.properties.dist` to `mirakel-android/local.properties` and change the path to the sdk directory in this configuration file
